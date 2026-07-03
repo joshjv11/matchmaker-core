@@ -1,0 +1,31 @@
+======================================================================
+DEMO 1: cold-start match (no accept/pass history yet)
+======================================================================
+Seeker A#0 (age 29, Mumbai)
+  hard-filtered pool: 139 candidates
+  brute-force pairwise would need ~19321 comparisons; ANN retrieval scored only 8 after one query
+  best match: B#198  score=0.234  SURFACED
+
+======================================================================
+DEMO 2: stated vs revealed preference, the nudge in action
+======================================================================
+  effective vector starts identical to stated vector (cosine = 1.000)
+  after 5 accepts on a profile outside their stated type:
+    similarity to ORIGINAL STATED preference dropped to 0.492
+    similarity to what they actually kept choosing rose to 0.929
+  So: the effective vector now encodes revealed behavior, not the claimed type.
+
+======================================================================
+DEMO 3: congestion discount, attention allocation
+======================================================================
+  B#0 raw similarity stays constant; discount changes with how often they have been surfaced
+    surfaced  0 times so far -> discount factor 1.000
+    surfaced  3 times so far -> discount factor 0.690
+    surfaced  8 times so far -> discount factor 0.455
+    surfaced 15 times so far -> discount factor 0.308
+
+======================================================================
+DEMO 4: confidence gate, precision over recall
+======================================================================
+  out of 30 seekers: 20 got a surfaced match, 10 were told 'not yet, gathering more signal'
+  So: the system chooses not to force a weak match rather than erode trust.
